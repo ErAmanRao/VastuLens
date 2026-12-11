@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-[#070D19] font-sans text-slate-100 antialiased;
+  }
+  ::selection {
+    @apply bg-mint/30 text-white;
+  }
+}
+
+@layer utilities {
+  .focus-ring:focus-visible {
+    outline: 2px solid #4ee0b8;
+    outline-offset: 2px;
+  }
+}
+
+.detect-in {
+  animation: detect-in 220ms ease-out both;
+}
+
+@keyframes detect-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .detect-in {
+    animation: none;
+  }
+}
